@@ -24,13 +24,11 @@ const DrinkList = ({ letter, q }: DrinkListProps) => {
 
   const count = useDairyCount(data?.drinks);
 
-  console.log(count);
-
   const chartData = [
     { ingredients: "dairy", drinks: count, fill: "var(--color-dairy)" },
     {
       ingredients: "other",
-      drinks: (data?.drinks.length || 0) - count,
+      drinks: (data?.drinks || []).length - count,
       fill: "var(--color-other)",
     },
   ];
