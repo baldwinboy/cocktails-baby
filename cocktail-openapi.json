@@ -1,0 +1,371 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Cocktail DB OpenAPI",
+    "description": "An open, crowd-sourced database of drinks and cocktails from around the world.",
+    "license": {
+      "name": "Apache 2.0",
+      "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+    },
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://www.thecocktaildb.com",
+      "description": "TLS/SSL"
+    },
+    {
+      "url": "http://www.thecocktaildb.com",
+      "description": "Insecure HTTP"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Default",
+      "description": ""
+    }
+  ],
+  "paths": {
+    "/api/json/v1/1/filter.php": {
+      "get": {
+        "summary": "Filter cocktails by ingredient, alcoholic, category, or glass",
+        "description": "Filter cocktails. Only one of i, a, c, or g should be specified per request.",
+        "operationId": "filterCocktails",
+        "parameters": [
+          {
+            "name": "i",
+            "in": "query",
+            "description": "Ingredient name (e.g. Gin, Vodka). Only one allowed per request.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "a",
+            "in": "query",
+            "description": "Alcoholic filter. Allowed values: 'Alcoholic', 'Non_Alcoholic'.",
+            "schema": {
+              "type": "string",
+              "enum": ["Alcoholic", "Non_Alcoholic"]
+            }
+          },
+          {
+            "name": "c",
+            "in": "query",
+            "description": "Category (e.g. Cocktail, Ordinary_Drink). Only one allowed per request.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "g",
+            "in": "query",
+            "description": "Glass type (e.g. Cocktail_glass, Champagne_flute). Only one allowed per request.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DrinkResponse"
+                }
+              }
+            }
+          },
+          "307": {
+            "description": ""
+          }
+        },
+        "tags": ["Default"]
+      }
+    },
+    "/api/json/v1/1/list.php": {
+      "get": {
+        "summary": "List the categories, glasses, ingredients or alcoholic filters",
+        "description": "Lists available categories, glasses, ingredients, or alcoholic filters. Use exactly one of c, g, i, or a set to 'list'.",
+        "operationId": "listFilters",
+        "parameters": [
+          {
+            "name": "c",
+            "in": "query",
+            "description": "Set to 'list' to list all categories.",
+            "schema": {
+              "type": "string",
+              "enum": ["list"]
+            }
+          },
+          {
+            "name": "g",
+            "in": "query",
+            "description": "Set to 'list' to list all glasses.",
+            "schema": {
+              "type": "string",
+              "enum": ["list"]
+            }
+          },
+          {
+            "name": "i",
+            "in": "query",
+            "description": "Set to 'list' to list all ingredients.",
+            "schema": {
+              "type": "string",
+              "enum": ["list"]
+            }
+          },
+          {
+            "name": "a",
+            "in": "query",
+            "description": "Set to 'list' to list all alcoholic filters.",
+            "schema": {
+              "type": "string",
+              "enum": ["list"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DrinkResponse"
+                }
+              }
+            }
+          },
+          "307": {
+            "description": ""
+          }
+        },
+        "tags": ["Default"]
+      }
+    },
+    "/api/json/v1/1/search.php": {
+      "get": {
+        "summary": "Search for cocktails or ingredients",
+        "description": "Search for cocktails by name, ingredient, or first letter. Only one of s, i, or f should be specified per request.",
+        "operationId": "searchCocktails",
+        "parameters": [
+          {
+            "name": "s",
+            "in": "query",
+            "description": "Cocktail name to search for (e.g. margarita).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "i",
+            "in": "query",
+            "description": "Ingredient name to search for (e.g. vodka).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "f",
+            "in": "query",
+            "description": "First letter to list cocktails (e.g. a, b, c).",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DrinkResponse"
+                }
+              }
+            }
+          },
+          "307": {
+            "description": ""
+          }
+        },
+        "tags": ["Default"]
+      }
+    },
+    "/api/json/v1/1/lookup.php": {
+      "get": {
+        "summary": "Lookup cocktail or ingredient details by ID",
+        "description": "Look up full cocktail details by id (i) or ingredient by id (iid).",
+        "operationId": "lookupDetails",
+        "parameters": [
+          {
+            "name": "i",
+            "in": "query",
+            "description": "Cocktail ID.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "iid",
+            "in": "query",
+            "description": "Ingredient ID.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DrinkResponse"
+                }
+              }
+            }
+          },
+          "307": {
+            "description": ""
+          }
+        },
+        "tags": ["Default"]
+      }
+    },
+    "/api/json/v1/1/random.php": {
+      "get": {
+        "summary": "Get a random cocktail",
+        "description": "Returns a single random cocktail.",
+        "operationId": "getRandomCocktail",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DrinkResponse"
+                }
+              }
+            }
+          },
+          "307": {
+            "description": ""
+          }
+        },
+        "tags": ["Default"]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "DrinkResponse": {
+        "type": "object",
+        "properties": {
+          "drinks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Drink"
+            }
+          }
+        },
+        "required": ["drinks"]
+      },
+      "Drink": {
+        "type": "object",
+        "properties": {
+          "dateModified": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "idDrink": {
+            "type": "string"
+          },
+          "strAlcoholic": {
+            "type": "string"
+          },
+          "strCategory": {
+            "type": "string"
+          },
+          "strCreativeCommonsConfirmed": {
+            "type": "string"
+          },
+          "strDrink": {
+            "type": "string"
+          },
+          "strDrinkAlternate": {
+            "type": ["string", "null"]
+          },
+          "strDrinkThumb": {
+            "type": "string",
+            "format": "uri"
+          },
+          "strGlass": {
+            "type": "string"
+          },
+          "strIBA": {
+            "type": "string"
+          },
+          "strImageAttribution": {
+            "type": "string"
+          },
+          "strImageSource": {
+            "type": "string",
+            "format": "uri"
+          },
+          "strTags": {
+            "type": "string"
+          },
+          "strVideo": {
+            "type": ["string", "null"],
+            "format": "uri"
+          },
+          "strInstructions": { "type": "string" },
+          "strInstructionsDE": { "type": "string" },
+          "strInstructionsES": { "type": "string" },
+          "strInstructionsFR": { "type": "string" },
+          "strInstructionsIT": { "type": "string" },
+          "strInstructionsZH-HANS": { "type": ["string", "null"] },
+          "strInstructionsZH-HANT": { "type": ["string", "null"] },
+          "strIngredient1": { "type": ["string", "null"] },
+          "strIngredient2": { "type": ["string", "null"] },
+          "strIngredient3": { "type": ["string", "null"] },
+          "strIngredient4": { "type": ["string", "null"] },
+          "strIngredient5": { "type": ["string", "null"] },
+          "strIngredient6": { "type": ["string", "null"] },
+          "strIngredient7": { "type": ["string", "null"] },
+          "strIngredient8": { "type": ["string", "null"] },
+          "strIngredient9": { "type": ["string", "null"] },
+          "strIngredient10": { "type": ["string", "null"] },
+          "strIngredient11": { "type": ["string", "null"] },
+          "strIngredient12": { "type": ["string", "null"] },
+          "strIngredient13": { "type": ["string", "null"] },
+          "strIngredient14": { "type": ["string", "null"] },
+          "strIngredient15": { "type": ["string", "null"] },
+          "strMeasure1": { "type": ["string", "null"] },
+          "strMeasure2": { "type": ["string", "null"] },
+          "strMeasure3": { "type": ["string", "null"] },
+          "strMeasure4": { "type": ["string", "null"] },
+          "strMeasure5": { "type": ["string", "null"] },
+          "strMeasure6": { "type": ["string", "null"] },
+          "strMeasure7": { "type": ["string", "null"] },
+          "strMeasure8": { "type": ["string", "null"] },
+          "strMeasure9": { "type": ["string", "null"] },
+          "strMeasure10": { "type": ["string", "null"] },
+          "strMeasure11": { "type": ["string", "null"] },
+          "strMeasure12": { "type": ["string", "null"] },
+          "strMeasure13": { "type": ["string", "null"] },
+          "strMeasure14": { "type": ["string", "null"] },
+          "strMeasure15": { "type": ["string", "null"] }
+        },
+        "required": ["idDrink", "strDrink"]
+      }
+    },
+    "securitySchemes": {}
+  }
+}
