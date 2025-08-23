@@ -60,7 +60,7 @@ const DrinkList = ({ letter, q }: DrinkListProps) => {
     );
   }
 
-  if (isError || !data?.drinks) {
+  if (isError || !Array.isArray(data?.drinks) || !data.drinks.length) {
     return <p className="text-red-500">No drinks found for "{letter}"</p>;
   }
 
