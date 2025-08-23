@@ -8,7 +8,11 @@ import favicons from "@peterek/vite-plugin-favicons";
 // https://vite.dev/config/
 export default defineConfig({
   base: "/cocktails-baby/",
-  plugins: [react(), tailwindcss(), favicons("src/assets/cocktail.png")],
+  plugins: [
+    react(),
+    tailwindcss(),
+    favicons("src/assets/cocktail.png", { path: "/cocktails-baby/" }),
+  ],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
