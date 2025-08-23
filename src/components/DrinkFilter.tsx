@@ -65,7 +65,7 @@ const DrinkFilter = () => {
               </SelectTrigger>
               <SelectContent>
                 {letterFilter.map((l) => (
-                  <SelectItem key={l} value={l}>
+                  <SelectItem key={`select_${l}`} value={l}>
                     {l}
                   </SelectItem>
                 ))}
@@ -75,7 +75,7 @@ const DrinkFilter = () => {
             <Tabs value={selectedLetter} onValueChange={setSelectedLetter}>
               <TabsList className="flex flex-wrap">
                 {letterFilter.map((l) => (
-                  <TabsTrigger key={l} value={l}>
+                  <TabsTrigger key={`tab_${l}`} value={l}>
                     {l}
                   </TabsTrigger>
                 ))}

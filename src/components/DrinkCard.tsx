@@ -18,10 +18,7 @@ import {
 } from "./ui/dialog";
 
 const DrinkCard = (drink: Drink) => (
-  <Card
-    key={drink.idDrink}
-    className="w-1/3 flex-grow rounded-none pt-0 lg:w-[240px] lg:flex-grow-0"
-  >
+  <Card className="w-1/3 flex-grow rounded-none pt-0 lg:w-[240px] lg:flex-grow-0">
     <Dialog>
       <DialogTrigger className="cursor-pointer">
         <img
@@ -45,7 +42,7 @@ const DrinkCard = (drink: Drink) => (
                 .fill(1)
                 .map((_, i) =>
                   drink[`strIngredient${i + 1}` as keyof Drink] ? (
-                    <li>
+                    <li key={`${drink.idDrink}_ingredient${i + 1}`}>
                       {drink[`strIngredient${i + 1}` as keyof Drink]} -{" "}
                       {drink[`strMeasure${i + 1}` as keyof Drink] ||
                         "As you please"}
