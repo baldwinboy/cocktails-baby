@@ -7,6 +7,7 @@ import favicons from "@peterek/vite-plugin-favicons";
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: "/cocktails-baby/",
   plugins: [react(), tailwindcss(), favicons("src/assets/cocktail.png")],
   resolve: {
     alias: {

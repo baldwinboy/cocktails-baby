@@ -14,4 +14,4 @@ If your port is open, the application will be available on http://localhost:5173
 
 ## Configuring OpenAPI generator
 
-RTK Query's OpenAPI codegen depends on a project not having `"type": "module"` declared, while the rest of the project depends heavily on this declartion. It is advisable to remove this line after making changes too the local schema, run `npx @rtk-query/codegen-openapi openapi-config.ts` and then re-add the line.
+RTK Query's OpenAPI codegen depends on a project not having `"type": "module"` declared, while the rest of the project depends heavily on this declaration. It is advisable to remove this line after making changes too the local schema, run `npx @rtk-query/codegen-openapi openapi-config.ts` and then re-add the line.
